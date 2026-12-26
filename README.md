@@ -12,7 +12,7 @@ Personal website for Marc Hawkins — built with [Kirby CMS](https://getkirby.co
 - **Frontend:** Vanilla HTML, CSS, and JavaScript — no build tools or bundlers
 - **Carousel:** [Flickity](https://flickity.metafizzy.co) (projects, about, and photo detail pages)
 - **Analytics:** Google Analytics (gtag.js), loaded on production only
-- **Deployment:** GitHub Actions → rsync over SSH to Hostinger on push to `main`. Panel accounts, the Kirby license, private config (`site/config/env.php`) and live guestbook comments are left alone
+- **Deployment:** GitHub Actions → rsync over SSH to Hostinger on push to `main`. The Health and Money apps, Panel accounts, the Kirby license, private config (`site/config/env.php`) and live guestbook comments are left alone
 
 ### Kirby Plugins
 
