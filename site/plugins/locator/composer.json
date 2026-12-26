@@ -1,0 +1,23 @@
+{
+    "name": "sylvainjule/locator",
+    "description": "A map & geolocation field, built on top of open-source services / Mapbox",
+    "type": "kirby-plugin",
+    "license": "MIT",
+    "version": "3.0.0",
+    "authors": [
+        {
+            "name": "Sylvain Julé",
+            "email": "contact@sylvain-jule.fr"
+        }
+    ],
+    "require": {
+        "getkirby/composer-installer": "^1.1"
+    },
+    "extra": {
+        "installer-name": "locator",
+        "kirby": {
+            "compatible": "^6.0"
+        }
+    },
+    "minimum-stability": "beta"
+}

@@ -47,16 +47,9 @@ return [
     'sitemap.ignore' => ['error'],
     'mauricerenck.komments.debug' => false,
     'mauricerenck.komments.storage.type' => 'markdown',
+    'mauricerenck.komments.privacy.requireEmail' => false,
+    'mauricerenck.komments.privacy.storeEmail' => false,
     'mauricerenck.komments.notifications.email.enable' => true,
     'mauricerenck.komments.notifications.email.sender' => 'no-reply@marchawkins.com',
     'mauricerenck.komments.notifications.email.emailReceiverList' => 'marchawkins@gmail.com',
-    'ready' => function ($kirby) {
-        return [
-            'pechente.kirby-admin-bar' => [
-                'active' => $kirby->user() !== null
-            ]
-        ];
-    }
 ];
-
-?>

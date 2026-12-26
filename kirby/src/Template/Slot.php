@@ -3,6 +3,7 @@
 namespace Kirby\Template;
 
 use Kirby\Exception\LogicException;
+use Stringable;
 
 /**
  * The slot class catches all content
@@ -10,19 +11,20 @@ use Kirby\Exception\LogicException;
  * a slot. Slot content is then stored
  * in the Slots collection.
  *
- * @package   Kirby Template
- * @author    Bastian Allgeier <bastian@getkirby.com>
- * @link      https://getkirby.com
  * @copyright Bastian Allgeier
  * @license   https://getkirby.com/license
  */
-class Slot
+class Slot implements Stringable
 {
 	/**
 	 * The captured slot content
-	 * @internal
 	 */
 	public string|null $content;
+
+	/**
+	 * Output buffer level of the opened slot
+	 */
+	protected int $level = 0;
 
 	/**
 	 * The name that was declared during
@@ -54,7 +56,8 @@ class Slot
 	}
 
 	/**
-	 * Used in the slot helper
+	 * Opens a slot in the current snippet;
+	 * used by the `slot()` helper
 	 */
 	public static function begin(string $name = 'default'): static|null
 	{
@@ -69,7 +72,20 @@ class Slot
 	public function close(): void
 	{
 		if ($this->open === false) {
-			throw new LogicException('The slot has not been opened');
+			throw new LogicException(message: 'The slot has not been opened');
+		}
+
+		// otherwise the slot would capture or close the wrong buffer
+		if (ob_get_level() > $this->level) {
+			throw new LogicException(
+				message: 'The "' . $this->name . '" slot cannot be closed: an output buffer started inside of it, e.g. with `ob_start()` or `push()`, is still open'
+			);
+		}
+
+		if (ob_get_level() < $this->level) {
+			throw new LogicException(
+				message: 'The "' . $this->name . '" slot cannot be closed: its output was already ended inside of it, e.g. with `ob_end_clean()`'
+			);
 		}
 
 		$this->content = ob_get_clean();
@@ -77,7 +93,8 @@ class Slot
 	}
 
 	/**
-	 * Used in the endslot() helper
+	 * Closes the last opened slot of the current
+	 * snippet; used by the `endslot()` helper
 	 */
 	public static function end(): void
 	{
@@ -102,15 +119,21 @@ class Slot
 	}
 
 	/**
-	 * Opens the slot and starts
-	 * output buffering
+	 * Opens the slot and starts output buffering
 	 */
 	public function open(): void
 	{
+		if ($this->open === true) {
+			throw new LogicException(
+				message: 'The slot has already been opened'
+			);
+		}
+
 		$this->open = true;
 
-		// capture the output
 		ob_start();
+
+		$this->level = ob_get_level();
 	}
 
 	/**

@@ -6,19 +6,18 @@ Personal website for Marc Hawkins — built with [Kirby CMS](https://getkirby.co
 
 ## Tech Stack
 
-- **CMS:** [Kirby 5](https://getkirby.com) (flat-file, no database)
-- **Server-side:** PHP 8.1–8.3
-- **Dependencies:** Managed via Composer
+- **CMS:** [Kirby 6](https://getkirby.com) (flat-file, no database)
+- **Server-side:** PHP 8.3 or newer
+- **Dependencies:** Kirby and its plugins are managed via Composer
 - **Frontend:** Vanilla HTML, CSS, and JavaScript — no build tools or bundlers
 - **Carousel:** [Flickity](https://flickity.metafizzy.co) (projects, about, and photo detail pages)
 - **Analytics:** Google Analytics (gtag.js), loaded on production only
-- **Deployment:** GitHub Actions → SSH/SCP to web server on push to `main`
+- **Deployment:** Hostinger Git integration
 
 ### Kirby Plugins
 
-- [`mauricerenck/komments`](https://github.com/mauricerenck/komments) — comment system powering the Guestbook; stores entries as flat Markdown files
-- `kirby-locator` — location field support
-- `pechente/kirby-admin-bar` — floating admin bar shown when a Kirby user is logged in
+- [`mauricerenck/komments`](https://github.com/mauricerenck/komments) — comment system powering the Guestbook; stores entries in the Guestbook page's content file. Email addresses are optional and never stored
+- [`sylvainjule/locator`](https://github.com/sylvainjule/kirby-locator) — location field support
 
 ---
 

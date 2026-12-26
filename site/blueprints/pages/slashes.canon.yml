@@ -11,7 +11,7 @@ columns:
             type: textarea
             size: large
             required: true
-      items:
+      canon:
         type: fields
         label: Items
         fields:

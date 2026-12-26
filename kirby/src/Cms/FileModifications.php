@@ -10,9 +10,6 @@ use Kirby\Toolkit\BlockCollectionAccess;
 /**
  * Trait for image resizing, blurring etc.
  *
- * @package   Kirby Cms
- * @author    Bastian Allgeier <bastian@getkirby.com>
- * @link      https://getkirby.com
  * @copyright Bastian Allgeier
  * @license   https://getkirby.com/license
  */
@@ -98,7 +95,7 @@ trait FileModifications
 	 * Resizes the file with the given width and height
 	 * while keeping the aspect ratio.
 	 *
-	 * @throws \Kirby\Exception\InvalidArgumentException
+	 * @throws InvalidArgumentException
 	 */
 	#[BlockCollectionAccess]
 	public function resize(
@@ -139,7 +136,7 @@ trait FileModifications
 			$sizes = $this->kirby()->option('thumbs.srcsets.' . $sizes, []);
 		}
 
-		if (is_array($sizes) === false || empty($sizes) === true) {
+		if (is_array($sizes) === false || $sizes === []) {
 			return null;
 		}
 
@@ -176,7 +173,7 @@ trait FileModifications
 	 * could potentially also be a CDN or any other
 	 * place.
 	 *
-	 * @throws \Kirby\Exception\InvalidArgumentException
+	 * @throws InvalidArgumentException
 	 */
 	#[BlockCollectionAccess]
 	public function thumb(
@@ -195,11 +192,10 @@ trait FileModifications
 
 		// fallback to content file options
 		if (($options['crop'] ?? false) === true) {
-			if ($this instanceof ModelWithContent === true) {
-				$options['crop'] = $this->focus()->value() ?? 'center';
-			} else {
-				$options['crop'] = 'center';
-			}
+			$options['crop'] = match (true) {
+				$this instanceof File => $this->focus()->value() ?? 'center',
+				default               => 'center'
+			};
 		}
 
 		// fallback to global config options
@@ -217,7 +213,9 @@ trait FileModifications
 			$result instanceof File === false &&
 			$result instanceof Asset === false
 		) {
-			throw new InvalidArgumentException('The file::version component must return a File, FileVersion or Asset object');
+			throw new InvalidArgumentException(
+				message: 'The file::version component must return a File, FileVersion or Asset object'
+			);
 		}
 
 		return $result;

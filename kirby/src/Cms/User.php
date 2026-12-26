@@ -4,54 +4,47 @@ namespace Kirby\Cms;
 
 use Closure;
 use Exception;
+use Kirby\Auth\Passwords;
+use Kirby\Blueprint\UserBlueprint;
 use Kirby\Content\Field;
 use Kirby\Exception\InvalidArgumentException;
 use Kirby\Exception\NotFoundException;
 use Kirby\Exception\PermissionException;
-use Kirby\Filesystem\Dir;
 use Kirby\Filesystem\F;
+use Kirby\Guards\UserGuards;
 use Kirby\Panel\User as Panel;
 use Kirby\Session\Session;
 use Kirby\Toolkit\BlockCollectionAccess;
 use Kirby\Toolkit\Str;
+use Kirby\Uuid\UserUuid;
 use SensitiveParameter;
 
 /**
  * The `$user` object represents a
  * single Panel or frontend user.
  *
- * @package   Kirby Cms
- * @author    Bastian Allgeier <bastian@getkirby.com>
- * @link      https://getkirby.com
  * @copyright Bastian Allgeier
  * @license   https://getkirby.com/license
+ *
+ * @use HasSiblings<Users>
+ * @method UserUuid|null uuid()
  */
 class User extends ModelWithContent
 {
 	use HasFiles;
 	use HasMethods;
+	use HasModels;
 	use HasSiblings;
 	use UserActions;
 
-	public const CLASS_ALIAS = 'user';
-
-	/**
-	 * All registered user methods
-	 * @todo Remove when support for PHP 8.2 is dropped
-	 */
-	public static array $methods = [];
-
-	/**
-	 * Registry with all User models
-	 */
-	public static array $models = [];
+	public const string CLASS_ALIAS = 'user';
 
 	protected UserBlueprint|null $blueprint = null;
-	protected array $credentials;
+	protected array|null $credentials = null;
 	protected string|null $email;
 	protected string $hash;
 	protected string $id;
-	protected array|null $inventory = null;
+	protected Inventory|null $inventory = null;
 	protected string|null $language;
 	protected Field|string|null $name;
 	protected string|null $password;
@@ -64,7 +57,7 @@ class User extends ModelWithContent
 	{
 		// helper function to easily edit values (if not null)
 		// before assigning them to their properties
-		$set = function (string $key, Closure $callback) use ($props) {
+		$set = static function (string $key, Closure $callback) use ($props) {
 			if ($value = $props[$key] ?? null) {
 				$value = $callback($value);
 			}
@@ -77,8 +70,6 @@ class User extends ModelWithContent
 		// so it also gets stored in propertyData prop
 		$props['id'] ??= $this->createId();
 
-		parent::__construct($props);
-
 		$this->id       = $props['id'];
 		$this->email    = $set('email', fn ($email) => Str::lower(trim($email)));
 		$this->language = $set('language', fn ($language) => trim($language));
@@ -86,7 +77,19 @@ class User extends ModelWithContent
 		$this->password = $props['password'] ?? null;
 		$this->role     = $set('role', fn ($role) => Str::lower(trim($role)));
 
+		if (isset($props['credentials'])) {
+			$this->credentials = $props['credentials'];
+		}
+
+		// Set blueprint before setting content
+		// or translations in the parent constructor.
+		// Otherwise, the blueprint definition cannot be
+		// used when creating the right field values
+		// for the content.
 		$this->setBlueprint($props['blueprint'] ?? null);
+
+		parent::__construct($props);
+
 		$this->setFiles($props['files'] ?? null);
 	}
 
@@ -116,11 +119,12 @@ class User extends ModelWithContent
 	 */
 	public function __debugInfo(): array
 	{
-		return array_merge($this->toArray(), [
+		return [
+			...$this->toArray(),
 			'avatar'  => $this->avatar(),
 			'content' => $this->content(),
 			'role'    => $this->role()
-		]);
+		];
 	}
 
 	/**
@@ -151,8 +155,15 @@ class User extends ModelWithContent
 	public function blueprint(): UserBlueprint
 	{
 		try {
-			return $this->blueprint ??= UserBlueprint::factory('users/' . $this->role(), 'users/default', $this);
-		} catch (Exception) {
+			/** @var UserBlueprint */
+			return $this->blueprint ??= UserBlueprint::factory(
+				$this,
+				'users/' . $this->role(),
+				'users/default'
+			);
+		} catch (Exception $e) {
+			UserBlueprint::throwUnlessMissing($e);
+
 			return $this->blueprint ??= new UserBlueprint([
 				'model' => $this,
 				'name'  => 'default',
@@ -162,9 +173,22 @@ class User extends ModelWithContent
 	}
 
 	/**
+	 * Creates a new instance with the same initial properties,
+	 * but lets it read the credentials again from disk
+	 */
+	#[BlockCollectionAccess]
+	public function clone(array $props = []): static
+	{
+		$props['credentials'] ??= null;
+
+		return parent::clone($props);
+	}
+
+	/**
 	 * Prepares the content for the write method
 	 * @internal
-	 * @param string $languageCode|null Not used so far
+	 *
+	 * @param $languageCode Not used so far
 	 */
 	public function contentFileData(
 		array $data,
@@ -182,20 +206,6 @@ class User extends ModelWithContent
 		return $data;
 	}
 
-	/**
-	 * Filename for the content file
-	 *
-	 * @internal
-	 * @deprecated 4.0.0
-	 * @todo Remove in v5
-	 * @codeCoverageIgnore
-	 */
-	public function contentFileName(): string
-	{
-		Helpers::deprecated('The internal $model->contentFileName() method has been deprecated. Please let us know via a GitHub issue if you need this method and tell us your use case.', 'model-content-file');
-		return 'user';
-	}
-
 	protected function credentials(): array
 	{
 		return $this->credentials ??= $this->readCredentials();
@@ -209,46 +219,60 @@ class User extends ModelWithContent
 		return $this->email ??= $this->credentials()['email'] ?? null;
 	}
 
+	public static function ensure(): self
+	{
+		return App::instance()->user() ?? static::nobody();
+	}
+
 	/**
 	 * Checks if the user exists
 	 */
 	public function exists(): bool
 	{
-		return $this->storage()->exists(
-			'published',
-			'default'
-		);
+		return $this->version('latest')->exists('default');
 	}
 
 	/**
 	 * Constructs a User object and also
-	 * takes User models into account.
-	 * @internal
+	 * takes User models into account
 	 */
 	public static function factory(mixed $props): static
 	{
-		if (empty($props['model']) === false) {
-			return static::model($props['model'], $props);
-		}
-
-		return new static($props);
+		return static::model($props['model'] ?? $props['role'] ?? 'default', $props);
 	}
 
 	/**
-	 * Hashes the user's password unless it is `null`,
+	 * Returns the guards object for this user
+	 */
+	public function guards(): UserGuards
+	{
+		return UserGuards::for($this);
+	}
+
+	/**
+	 * Hashes the provided password unless it is `null`,
 	 * which will leave it as `null`
-	 * @internal
 	 */
 	#[BlockCollectionAccess]
 	public static function hashPassword(
 		#[SensitiveParameter]
 		string|null $password = null
 	): string|null {
-		if ($password !== null) {
+		if ($password !== null && $password !== '') {
 			$password = password_hash($password, PASSWORD_DEFAULT);
 		}
 
 		return $password;
+	}
+
+	/**
+	 * Checks if the user has a stored password
+	 * @since 5.3.0
+	 */
+	public function hasPassword(): bool
+	{
+		$password = $this->password();
+		return $password !== '' && $password !== null;
 	}
 
 	/**
@@ -264,15 +288,11 @@ class User extends ModelWithContent
 	 * children and content files
 	 */
 	#[BlockCollectionAccess]
-	public function inventory(): array
+	public function inventory(): Inventory
 	{
-		if ($this->inventory !== null) {
-			return $this->inventory;
-		}
-
 		$kirby = $this->kirby();
 
-		return $this->inventory = Dir::inventory(
+		return $this->inventory ??= new Inventory(
 			$this->root(),
 			$kirby->contentExtension(),
 			$kirby->contentIgnore(),
@@ -294,15 +314,11 @@ class User extends ModelWithContent
 
 	/**
 	 * Checks if the user is accessible to the current user
+	 * @since 5.4.0
 	 */
 	public function isAccessible(): bool
 	{
-		static $accessible    = [];
-		$currentRole          = $this->kirby()->user()?->role()->id() ?? '__none__';
-		$userId               = $this->id();
-		$accessible[$currentRole] ??= [];
-
-		return $accessible[$currentRole][$userId] ??= $this->permissions()->can('access');
+		return $this->guards()->isAvailable('access');
 	}
 
 	/**
@@ -310,7 +326,7 @@ class User extends ModelWithContent
 	 */
 	public function isAdmin(): bool
 	{
-		return $this->role()->id() === 'admin';
+		return $this->role()->isAdmin() === true;
 	}
 
 	/**
@@ -319,33 +335,9 @@ class User extends ModelWithContent
 	 */
 	public function isKirby(): bool
 	{
-		return $this->isAdmin() && $this->id() === 'kirby';
-	}
-
-	/**
-	 * Checks if the user is listable by the current user
-	 */
-	public function isListable(): bool
-	{
-		// not accessible also means not listable
-		if ($this->isAccessible() === false) {
-			return false;
-		}
-
-		static $listable      = [];
-		$currentRole          = $this->kirby()->user()?->role()->id() ?? '__none__';
-		$userId               = $this->id();
-		$listable[$currentRole] ??= [];
-
-		return $listable[$currentRole][$userId] ??= $this->permissions()->can('list');
-	}
-
-	/**
-	 * Checks if the current user is this user
-	 */
-	public function isLoggedIn(): bool
-	{
-		return $this->is($this->kirby()->user());
+		return
+			$this->isAdmin() === true &&
+			$this->id() === 'kirby';
 	}
 
 	/**
@@ -368,12 +360,36 @@ class User extends ModelWithContent
 	}
 
 	/**
+	 * Checks if the user is listable by the current user
+	 * @since 5.4.0
+	 */
+	public function isListable(): bool
+	{
+		// not accessible also means not listable
+		if ($this->isAccessible() === false) {
+			return false;
+		}
+
+		return $this->guards()->isAvailable('list');
+	}
+
+	/**
+	 * Checks if the current user is this user
+	 */
+	public function isLoggedIn(): bool
+	{
+		return $this->is($this->kirby()->user());
+	}
+
+	/**
 	 * Checks if the current user is the virtual
 	 * Nobody user
 	 */
 	public function isNobody(): bool
 	{
-		return $this->role()->id() === 'nobody' && $this->id() === 'nobody';
+		return
+			$this->role()->isNobody() === true &&
+			$this->id() === 'nobody';
 	}
 
 	/**
@@ -389,7 +405,7 @@ class User extends ModelWithContent
 	/**
 	 * Logs the user in
 	 *
-	 * @param \Kirby\Session\Session|array|null $session Session options or session object to set the user in
+	 * @param Session|array|null $session Session options or session object to set the user in
 	 */
 	#[BlockCollectionAccess]
 	public function login(
@@ -406,14 +422,16 @@ class User extends ModelWithContent
 	/**
 	 * Logs the user in without checking the password
 	 *
-	 * @param \Kirby\Session\Session|array|null $session Session options or session object to set the user in
+	 * @param $session Session options or session object to set the user in
 	 */
 	#[BlockCollectionAccess]
 	public function loginPasswordless(
 		Session|array|null $session = null
 	): void {
 		if ($this->id() === 'kirby') {
-			throw new PermissionException('The almighty user "kirby" cannot be used for login, only for raising permissions in code via `$kirby->impersonate()`');
+			throw new PermissionException(
+				message: 'The almighty user "kirby" cannot be used for login, only for raising permissions in code via `$kirby->impersonate()`'
+			);
 		}
 
 		$kirby   = $this->kirby();
@@ -442,7 +460,7 @@ class User extends ModelWithContent
 	/**
 	 * Logs the user out
 	 *
-	 * @param \Kirby\Session\Session|array|null $session Session options or session object to unset the user in
+	 * @param $session Session options or session object to unset the user in
 	 */
 	#[BlockCollectionAccess]
 	public function logout(Session|array|null $session = null): void
@@ -473,39 +491,29 @@ class User extends ModelWithContent
 	}
 
 	/**
-	 * Returns the root to the media folder for the user
-	 * @internal
+	 * Returns the absolute path to the media folder for the user
 	 */
 	#[BlockCollectionAccess]
-	public function mediaRoot(): string
+	public function mediaDir(): string
 	{
 		return $this->kirby()->root('media') . '/users/' . $this->id();
 	}
 
 	/**
+	 * @see `::mediaDir`
+	 */
+	#[BlockCollectionAccess]
+	public function mediaRoot(): string
+	{
+		return $this->mediaDir();
+	}
+
+	/**
 	 * Returns the media url for the user object
-	 * @internal
 	 */
 	public function mediaUrl(): string
 	{
 		return $this->kirby()->url('media') . '/users/' . $this->id();
-	}
-
-	/**
-	 * Creates a user model if it has been registered
-	 * @internal
-	 */
-	public static function model(string $name, array $props = []): static
-	{
-		if ($class = (static::$models[$name] ?? null)) {
-			$object = new $class($props);
-
-			if ($object instanceof self) {
-				return $object;
-			}
-		}
-
-		return new static($props);
 	}
 
 	/**
@@ -516,7 +524,7 @@ class User extends ModelWithContent
 		string|null $handler = null,
 		string|null $languageCode = null
 	): int|string|false {
-		$modifiedContent = $this->storage()->modified('published', $languageCode);
+		$modifiedContent = $this->version('latest')->modified($languageCode ?? 'current');
 		$modifiedIndex   = F::modified($this->root() . '/index.php');
 		$modifiedTotal   = max([$modifiedContent, $modifiedIndex]);
 
@@ -541,18 +549,17 @@ class User extends ModelWithContent
 	 */
 	public function nameOrEmail(): Field
 	{
-		$name = $this->name();
-		return $name->isNotEmpty() ? $name : new Field($this, 'email', $this->email());
+		return $this->name()->or(new Field($this, 'email', $this->email()));
 	}
 
 	/**
 	 * Create a dummy nobody
-	 * @internal
 	 */
 	public static function nobody(): static
 	{
 		return new static([
 			'email' => 'nobody@getkirby.com',
+			'id'    => 'nobody',
 			'role'  => 'nobody'
 		]);
 	}
@@ -571,7 +578,17 @@ class User extends ModelWithContent
 	#[BlockCollectionAccess]
 	public function password(): string|null
 	{
-		return $this->password ??= $this->readPassword();
+		if ($this->password !== null) {
+			return $this->password;
+		}
+
+		$password = $this->readPassword();
+
+		if ($password === false) {
+			return $this->password = '';
+		}
+
+		return $this->password = $password;
 	}
 
 	/**
@@ -592,7 +609,13 @@ class User extends ModelWithContent
 			return null;
 		}
 
-		return filemtime($file);
+		$time = filemtime($file);
+
+		if ($time === false) {
+			return null;
+		}
+
+		return $time;
 	}
 
 	public function permissions(): UserPermissions
@@ -609,9 +632,11 @@ class User extends ModelWithContent
 			return $this->role;
 		}
 
-		$name = $this->role ?? $this->credentials()['role'] ?? 'visitor';
+		$name = $this->role ?? $this->credentials()['role'] ?? 'default';
 
-		return $this->role = $this->kirby()->roles()->find($name) ?? Role::nobody();
+		return $this->role =
+			$this->kirby()->roles()->findByKey($name) ??
+			Role::defaultNobody();
 	}
 
 	/**
@@ -657,7 +682,7 @@ class User extends ModelWithContent
 
 		// if the authenticated user doesn't have the permission to change
 		// the role of this user, only the current role is available
-		if ($this->permissions()->can('changeRole') === false) {
+		if ($this->guards()->isAvailable('changeRole') === false) {
 			return $kirby->roles()->filter('isAccessible', true)->filter('id', $this->role()->id());
 		}
 
@@ -676,6 +701,8 @@ class User extends ModelWithContent
 	/**
 	 * Returns the UserRules class to
 	 * validate any important action.
+	 *
+	 * @deprecated 6.0.0 Use `$user->guards()` instead
 	 */
 	protected function rules(): UserRules
 	{
@@ -693,6 +720,33 @@ class User extends ModelWithContent
 	}
 
 	/**
+	 * Returns the path to the file containing
+	 * all user secrets, including the password
+	 * @since 4.0.0
+	 */
+	protected function secretsFile(): string
+	{
+		return $this->root() . '/.htpasswd';
+	}
+
+	/**
+	 * Converts session options into a session object
+	 *
+	 * @param $session Session options or session object to unset the user in
+	 */
+	protected function sessionFromOptions(Session|array|null $session): Session
+	{
+		// use passed session options or session object if set
+		$session ??= ['detect' => true];
+
+		if ($session instanceof Session === false) {
+			$session = $this->kirby()->session($session);
+		}
+
+		return $session;
+	}
+
+	/**
 	 * Sets the Blueprint object
 	 *
 	 * @return $this
@@ -700,28 +754,13 @@ class User extends ModelWithContent
 	protected function setBlueprint(array|null $blueprint = null): static
 	{
 		if ($blueprint !== null) {
-			$blueprint['model'] = $this;
-			$this->blueprint = new UserBlueprint($blueprint);
+			$this->blueprint = new UserBlueprint([
+				...$blueprint,
+				'model' => $this
+			]);
 		}
 
 		return $this;
-	}
-
-	/**
-	 * Converts session options into a session object
-	 *
-	 * @param \Kirby\Session\Session|array $session Session options or session object to unset the user in
-	 */
-	protected function sessionFromOptions(Session|array|null $session): Session
-	{
-		// use passed session options or session object if set
-		if (is_array($session) === true) {
-			$session = $this->kirby()->session($session);
-		} elseif ($session instanceof Session === false) {
-			$session = $this->kirby()->session(['detect' => true]);
-		}
-
-		return $session;
 	}
 
 	/**
@@ -739,21 +778,22 @@ class User extends ModelWithContent
 	#[BlockCollectionAccess]
 	public function toArray(): array
 	{
-		return array_merge(parent::toArray(), [
+		return [
+			...parent::toArray(),
 			'avatar'   => $this->avatar()?->toArray(),
 			'email'    => $this->email(),
 			'id'       => $this->id(),
 			'language' => $this->language(),
 			'role'     => $this->role()->name(),
 			'username' => $this->username()
-		]);
+		];
 	}
 
 	/**
 	 * String template builder
 	 *
-	 * @param string|null $fallback Fallback for tokens in the template that cannot be replaced
-	 *                              (`null` to keep the original token)
+	 * @param $fallback Fallback for tokens in the template that cannot be replaced
+	 *                 (`null` to keep the original token)
 	 */
 	public function toString(
 		string|null $template = null,
@@ -761,8 +801,12 @@ class User extends ModelWithContent
 		string|null $fallback = '',
 		string $handler = 'template'
 	): string {
-		$template ??= $this->email();
-		return parent::toString($template, $data, $fallback, $handler);
+		return parent::toString(
+			$template ?? $this->email(),
+			$data,
+			$fallback,
+			$handler
+		);
 	}
 
 	/**
@@ -772,59 +816,51 @@ class User extends ModelWithContent
 	 */
 	public function username(): string|null
 	{
-		return $this->name()->or($this->email())->value();
+		return $this->nameOrEmail()->value();
 	}
 
 	/**
 	 * Compares the given password with the stored one
 	 *
-	 * @throws \Kirby\Exception\NotFoundException If the user has no password
-	 * @throws \Kirby\Exception\InvalidArgumentException If the entered password is not valid
-	 *                                                   or does not match the user password
+	 * @throws NotFoundException If the user has no password
+	 * @throws InvalidArgumentException If the entered password is not valid
+	 *                                  or does not match the user password
 	 */
 	#[BlockCollectionAccess]
 	public function validatePassword(
 		#[SensitiveParameter]
 		string|null $password = null
 	): bool {
-		if (empty($this->password()) === true) {
-			throw new NotFoundException(['key' => 'user.password.undefined']);
+		// not checked through the guards: they need the current
+		// user, which this check may be about to establish
+		if ($this->hasPassword() === false) {
+			throw new NotFoundException(
+				key: 'user.password.undefined'
+			);
 		}
 
-		// `UserRules` enforces a minimum length of 8 characters,
+		// the password policy enforces the same minimum length,
 		// so everything below that is a typo
-		if (Str::length($password) < 8) {
-			throw new InvalidArgumentException(['key' => 'user.password.invalid']);
+		if (Str::length($password) < Passwords::MINLENGTH) {
+			throw new InvalidArgumentException(
+				key: 'user.password.invalid'
+			);
 		}
 
 		// too long passwords can cause DoS attacks
-		if (Str::length($password) > 1000) {
-			throw new InvalidArgumentException(['key' => 'user.password.excessive']);
+		if (Str::length($password) > Passwords::MAXLENGTH) {
+			throw new InvalidArgumentException(
+				key: 'user.password.excessive'
+			);
 		}
 
 		if (password_verify($password, $this->password()) !== true) {
-			throw new InvalidArgumentException(['key' => 'user.password.wrong', 'httpCode' => 401]);
+			throw new InvalidArgumentException(
+				key: 'user.password.wrong',
+				httpCode: 401
+			);
 		}
 
 		return true;
-	}
-
-	/**
-	 * @deprecated 4.0.0 Use `->secretsFile()` instead
-	 * @codeCoverageIgnore
-	 */
-	protected function passwordFile(): string
-	{
-		return $this->secretsFile();
-	}
-
-	/**
-	 * Returns the path to the file containing
-	 * all user secrets, including the password
-	 * @since 4.0.0
-	 */
-	protected function secretsFile(): string
-	{
-		return $this->root() . '/.htpasswd';
 	}
 }

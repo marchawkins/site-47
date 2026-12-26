@@ -12,7 +12,7 @@ Full-gallery: false
 
 Text:
 
-Third installment of the Halloween Horrorfest - one horror movie every day for the month of October. Got to finally watch some more recent entries like Black Phone, Heretic and Weapons. Also some classics like Something Wicked This Way Comes and House of Wax. Don't even ask about Kenny & Company. I have no idea how that is "horror". Super slow 70s shiftiest. 
+Third installment of the Halloween Horrorfest - one horror movie every day for the month of October. Got to finally watch some more recent entries like Black Phone, Heretic and Weapons. Also some classics like Something Wicked This Way Comes and House of Wax. Don't even ask about Kenny & Company. I have no idea how that is "horror". Super slow 70s shitfest. 
 
 <div class="inline_gallery">
 (image: 10-01-2025-hereditary.jpg link: https://www.imdb.com/title/tt7784604 alt: Hereditary)
@@ -111,11 +111,11 @@ Mymap:
 
 lat: 39.9597213
 lon: -75.6059638
-city: West Chester
+city: 'West Chester'
 region: Pennsylvania
-country: United States
+country: 'United States'
 countryCode: us
-postcode: "19383"
+postcode: '19383'
 osm: 187665
 
 ----

@@ -48,14 +48,15 @@ Kommentsinboxdata:
     https://www.gravatar.com/avatar/97dfebf4098c0f5c16bca61e2b76c373
   authoremail: null
   authorurl: ""
+  verification_status: VERIFIED
   published: false
   verified: false
   spamlevel: 32
   language: en
   upvotes: 0
   downvotes: 0
-  createdat: 2026-07-09T00:54:57+00:00
-  updatedat: 2026-07-09T00:54:57+00:00
+  createdat: "2026-07-09T00:54:57+00:00"
+  updatedat: "2026-07-09T00:54:57+00:00"
   permalink: /@/comment/oBZE3VSGd1aWUUeG
 - 
   id: fy6z3yhr7yAt78s9
@@ -95,14 +96,15 @@ Kommentsinboxdata:
     https://www.gravatar.com/avatar/97dfebf4098c0f5c16bca61e2b76c373
   authoremail: null
   authorurl: ""
+  verification_status: VERIFIED
   published: false
   verified: false
   spamlevel: 34
   language: en
   upvotes: 0
   downvotes: 0
-  createdat: 2026-07-09T01:34:45+00:00
-  updatedat: 2026-07-09T01:34:45+00:00
+  createdat: "2026-07-09T01:34:45+00:00"
+  updatedat: "2026-07-09T01:34:45+00:00"
   permalink: /@/comment/fy6z3yhr7yAt78s9
 - 
   id: venhABl5yDwzeaov
@@ -145,14 +147,15 @@ Kommentsinboxdata:
     https://www.gravatar.com/avatar/d88b9d9ee63a02a5544eba346d08776c
   authoremail: null
   authorurl: ""
+  verification_status: VERIFIED
   published: false
   verified: false
   spamlevel: 36
   language: en
   upvotes: 0
   downvotes: 0
-  createdat: 2026-07-27T20:33:56+00:00
-  updatedat: 2026-07-27T20:33:56+00:00
+  createdat: "2026-07-27T20:33:56+00:00"
+  updatedat: "2026-07-27T20:33:56+00:00"
   permalink: /@/comment/venhABl5yDwzeaov
 - 
   id: AQi3VgWtHKZo8iZD
@@ -194,14 +197,15 @@ Kommentsinboxdata:
     https://www.gravatar.com/avatar/d88b9d9ee63a02a5544eba346d08776c
   authoremail: null
   authorurl: ""
+  verification_status: VERIFIED
   published: false
   verified: false
   spamlevel: 36
   language: en
   upvotes: 0
   downvotes: 0
-  createdat: 2026-07-27T21:03:59+00:00
-  updatedat: 2026-07-27T21:03:59+00:00
+  createdat: "2026-07-27T21:03:59+00:00"
+  updatedat: "2026-07-27T21:03:59+00:00"
   permalink: /@/comment/AQi3VgWtHKZo8iZD
 - 
   id: iDDAKvn0QejCpFeO
@@ -238,14 +242,15 @@ Kommentsinboxdata:
     https://www.gravatar.com/avatar/a8da265fd018436ecd7718bdb72b5be9
   authoremail: null
   authorurl: ""
+  verification_status: VERIFIED
   published: false
   verified: false
   spamlevel: 36
   language: en
   upvotes: 0
   downvotes: 0
-  createdat: 2026-07-27T22:10:53+00:00
-  updatedat: 2026-07-27T22:10:53+00:00
+  createdat: "2026-07-27T22:10:53+00:00"
+  updatedat: "2026-07-27T22:10:53+00:00"
   permalink: /@/comment/iDDAKvn0QejCpFeO
 - 
   id: 824SGaIIqcdcy7vp
@@ -282,14 +287,15 @@ Kommentsinboxdata:
     https://www.gravatar.com/avatar/a8da265fd018436ecd7718bdb72b5be9
   authoremail: null
   authorurl: ""
+  verification_status: VERIFIED
   published: false
   verified: false
   spamlevel: 36
   language: en
   upvotes: 0
   downvotes: 0
-  createdat: 2026-07-27T23:02:37+00:00
-  updatedat: 2026-07-27T23:02:37+00:00
+  createdat: "2026-07-27T23:02:37+00:00"
+  updatedat: "2026-07-27T23:02:37+00:00"
   permalink: /@/comment/824SGaIIqcdcy7vp
 - 
   id: sX2mWa1eI42aa4M3
@@ -336,14 +342,15 @@ Kommentsinboxdata:
     https://www.gravatar.com/avatar/d88b9d9ee63a02a5544eba346d08776c
   authoremail: null
   authorurl: ""
+  verification_status: VERIFIED
   published: false
   verified: false
   spamlevel: 36
   language: en
   upvotes: 0
   downvotes: 0
-  createdat: 2026-07-28T06:01:19+00:00
-  updatedat: 2026-07-28T06:01:19+00:00
+  createdat: "2026-07-28T06:01:19+00:00"
+  updatedat: "2026-07-28T06:01:19+00:00"
   permalink: /@/comment/sX2mWa1eI42aa4M3
 - 
   id: x3I0qKXvg3pnJEjb
@@ -386,14 +393,15 @@ Kommentsinboxdata:
     https://www.gravatar.com/avatar/a8da265fd018436ecd7718bdb72b5be9
   authoremail: null
   authorurl: ""
+  verification_status: VERIFIED
   published: false
   verified: false
   spamlevel: 36
   language: en
   upvotes: 0
   downvotes: 0
-  createdat: 2026-07-28T16:00:17+00:00
-  updatedat: 2026-07-28T16:00:17+00:00
+  createdat: "2026-07-28T16:00:17+00:00"
+  updatedat: "2026-07-28T16:00:17+00:00"
   permalink: /@/comment/x3I0qKXvg3pnJEjb
 - 
   id: T3B85cBgvRuI40Mi
@@ -440,14 +448,15 @@ Kommentsinboxdata:
     https://www.gravatar.com/avatar/220c9866dc43b0d3927879a9f8df28a0
   authoremail: null
   authorurl: ""
+  verification_status: VERIFIED
   published: false
   verified: false
   spamlevel: 36
   language: en
   upvotes: 0
   downvotes: 0
-  createdat: 2026-07-30T14:34:02+00:00
-  updatedat: 2026-07-30T14:34:02+00:00
+  createdat: "2026-07-30T14:34:02+00:00"
+  updatedat: "2026-07-30T14:34:02+00:00"
   permalink: /@/comment/T3B85cBgvRuI40Mi
 - 
   id: 2NmFFhls8jVkLCAT
@@ -496,14 +505,15 @@ Kommentsinboxdata:
     https://www.gravatar.com/avatar/220c9866dc43b0d3927879a9f8df28a0
   authoremail: null
   authorurl: ""
+  verification_status: VERIFIED
   published: false
   verified: false
   spamlevel: 36
   language: en
   upvotes: 0
   downvotes: 0
-  createdat: 2026-07-30T14:51:51+00:00
-  updatedat: 2026-07-30T14:51:51+00:00
+  createdat: "2026-07-30T14:51:51+00:00"
+  updatedat: "2026-07-30T14:51:51+00:00"
   permalink: /@/comment/2NmFFhls8jVkLCAT
 - 
   id: MIV9TJzlHzZSQ94p
@@ -552,14 +562,15 @@ Kommentsinboxdata:
     https://www.gravatar.com/avatar/220c9866dc43b0d3927879a9f8df28a0
   authoremail: null
   authorurl: ""
+  verification_status: VERIFIED
   published: false
   verified: false
   spamlevel: 36
   language: en
   upvotes: 0
   downvotes: 0
-  createdat: 2026-07-30T20:56:06+00:00
-  updatedat: 2026-07-30T20:56:06+00:00
+  createdat: "2026-07-30T20:56:06+00:00"
+  updatedat: "2026-07-30T20:56:06+00:00"
   permalink: /@/comment/MIV9TJzlHzZSQ94p
 - 
   id: NvSAVhQrSuZJIAzq
@@ -603,14 +614,15 @@ Kommentsinboxdata:
     https://www.gravatar.com/avatar/220c9866dc43b0d3927879a9f8df28a0
   authoremail: null
   authorurl: ""
+  verification_status: VERIFIED
   published: false
   verified: false
   spamlevel: 36
   language: en
   upvotes: 0
   downvotes: 0
-  createdat: 2026-08-01T14:05:43+00:00
-  updatedat: 2026-08-01T14:05:43+00:00
+  createdat: "2026-08-01T14:05:43+00:00"
+  updatedat: "2026-08-01T14:05:43+00:00"
   permalink: /@/comment/NvSAVhQrSuZJIAzq
 - 
   id: NPVisAILi8SJvR9Z
@@ -656,14 +668,15 @@ Kommentsinboxdata:
     https://www.gravatar.com/avatar/1ae1b74105308ab8a97435f84f3e4d6b
   authoremail: null
   authorurl: ""
+  verification_status: VERIFIED
   published: false
   verified: false
   spamlevel: 36
   language: en
   upvotes: 0
   downvotes: 0
-  createdat: 2026-08-06T20:48:08+00:00
-  updatedat: 2026-08-06T20:48:08+00:00
+  createdat: "2026-08-06T20:48:08+00:00"
+  updatedat: "2026-08-06T20:48:08+00:00"
   permalink: /@/comment/NPVisAILi8SJvR9Z
 - 
   id: fcKhOjnz7dEoUdyU
@@ -709,14 +722,15 @@ Kommentsinboxdata:
     https://www.gravatar.com/avatar/1ae1b74105308ab8a97435f84f3e4d6b
   authoremail: null
   authorurl: ""
+  verification_status: VERIFIED
   published: false
   verified: false
   spamlevel: 36
   language: en
   upvotes: 0
   downvotes: 0
-  createdat: 2026-08-06T21:11:33+00:00
-  updatedat: 2026-08-06T21:11:33+00:00
+  createdat: "2026-08-06T21:11:33+00:00"
+  updatedat: "2026-08-06T21:11:33+00:00"
   permalink: /@/comment/fcKhOjnz7dEoUdyU
 - 
   id: DJeDoicxDzNunGvU
@@ -762,14 +776,15 @@ Kommentsinboxdata:
     https://www.gravatar.com/avatar/1ae1b74105308ab8a97435f84f3e4d6b
   authoremail: null
   authorurl: ""
+  verification_status: VERIFIED
   published: false
   verified: false
   spamlevel: 36
   language: en
   upvotes: 0
   downvotes: 0
-  createdat: 2026-08-07T04:25:03+00:00
-  updatedat: 2026-08-07T04:25:03+00:00
+  createdat: "2026-08-07T04:25:03+00:00"
+  updatedat: "2026-08-07T04:25:03+00:00"
   permalink: /@/comment/DJeDoicxDzNunGvU
 - 
   id: XXfaXX2jJ61Zv3sQ
@@ -814,14 +829,15 @@ Kommentsinboxdata:
     https://www.gravatar.com/avatar/1ae1b74105308ab8a97435f84f3e4d6b
   authoremail: null
   authorurl: ""
+  verification_status: VERIFIED
   published: false
   verified: false
   spamlevel: 36
   language: en
   upvotes: 0
   downvotes: 0
-  createdat: 2026-08-07T15:00:47+00:00
-  updatedat: 2026-08-07T15:00:47+00:00
+  createdat: "2026-08-07T15:00:47+00:00"
+  updatedat: "2026-08-07T15:00:47+00:00"
   permalink: /@/comment/XXfaXX2jJ61Zv3sQ
 - 
   id: 5w8Qdxa1kd22wd3y
@@ -867,14 +883,15 @@ Kommentsinboxdata:
     https://www.gravatar.com/avatar/1ae1b74105308ab8a97435f84f3e4d6b
   authoremail: null
   authorurl: ""
+  verification_status: VERIFIED
   published: false
   verified: false
   spamlevel: 36
   language: en
   upvotes: 0
   downvotes: 0
-  createdat: 2026-08-07T15:54:54+00:00
-  updatedat: 2026-08-07T15:54:54+00:00
+  createdat: "2026-08-07T15:54:54+00:00"
+  updatedat: "2026-08-07T15:54:54+00:00"
   permalink: /@/comment/5w8Qdxa1kd22wd3y
 - 
   id: 8fegeZSAC39rAiom
@@ -920,14 +937,15 @@ Kommentsinboxdata:
     https://www.gravatar.com/avatar/1ae1b74105308ab8a97435f84f3e4d6b
   authoremail: null
   authorurl: ""
+  verification_status: VERIFIED
   published: false
   verified: false
   spamlevel: 36
   language: en
   upvotes: 0
   downvotes: 0
-  createdat: 2026-08-08T08:37:35+00:00
-  updatedat: 2026-08-08T08:37:35+00:00
+  createdat: "2026-08-08T08:37:35+00:00"
+  updatedat: "2026-08-08T08:37:35+00:00"
   permalink: /@/comment/8fegeZSAC39rAiom
 - 
   id: DkfO7tElOiQlfqD3
@@ -972,14 +990,15 @@ Kommentsinboxdata:
     https://www.gravatar.com/avatar/1ae1b74105308ab8a97435f84f3e4d6b
   authoremail: null
   authorurl: ""
+  verification_status: VERIFIED
   published: false
   verified: false
   spamlevel: 36
   language: en
   upvotes: 0
   downvotes: 0
-  createdat: 2026-08-11T09:41:34+00:00
-  updatedat: 2026-08-11T09:41:34+00:00
+  createdat: "2026-08-11T09:41:34+00:00"
+  updatedat: "2026-08-11T09:41:34+00:00"
   permalink: /@/comment/DkfO7tElOiQlfqD3
 - 
   id: ZINZlkUqAxbCFaEB
@@ -1025,14 +1044,15 @@ Kommentsinboxdata:
     https://www.gravatar.com/avatar/1ae1b74105308ab8a97435f84f3e4d6b
   authoremail: null
   authorurl: ""
+  verification_status: VERIFIED
   published: false
   verified: false
   spamlevel: 36
   language: en
   upvotes: 0
   downvotes: 0
-  createdat: 2026-08-11T10:28:55+00:00
-  updatedat: 2026-08-11T10:28:55+00:00
+  createdat: "2026-08-11T10:28:55+00:00"
+  updatedat: "2026-08-11T10:28:55+00:00"
   permalink: /@/comment/ZINZlkUqAxbCFaEB
 - 
   id: D5NnC7JAe6ags14x
@@ -1078,14 +1098,15 @@ Kommentsinboxdata:
     https://www.gravatar.com/avatar/1ae1b74105308ab8a97435f84f3e4d6b
   authoremail: null
   authorurl: ""
+  verification_status: VERIFIED
   published: false
   verified: false
   spamlevel: 36
   language: en
   upvotes: 0
   downvotes: 0
-  createdat: 2026-08-12T04:53:03+00:00
-  updatedat: 2026-08-12T04:53:03+00:00
+  createdat: "2026-08-12T04:53:03+00:00"
+  updatedat: "2026-08-12T04:53:03+00:00"
   permalink: /@/comment/D5NnC7JAe6ags14x
 - 
   id: TWjcFnn2NH5PPgcX
@@ -1134,14 +1155,15 @@ Kommentsinboxdata:
     https://www.gravatar.com/avatar/ff454bf870a11492b9c8d98d9b554d8d
   authoremail: null
   authorurl: ""
+  verification_status: VERIFIED
   published: false
   verified: false
   spamlevel: 32
   language: en
   upvotes: 0
   downvotes: 0
-  createdat: 2026-08-28T08:37:45+00:00
-  updatedat: 2026-08-28T08:37:45+00:00
+  createdat: "2026-08-28T08:37:45+00:00"
+  updatedat: "2026-08-28T08:37:45+00:00"
   permalink: /@/comment/TWjcFnn2NH5PPgcX
 - 
   id: hmJoOSpVOBVS6O9i
@@ -1190,14 +1212,15 @@ Kommentsinboxdata:
     https://www.gravatar.com/avatar/ff454bf870a11492b9c8d98d9b554d8d
   authoremail: null
   authorurl: ""
+  verification_status: VERIFIED
   published: false
   verified: false
   spamlevel: 32
   language: en
   upvotes: 0
   downvotes: 0
-  createdat: 2026-08-28T09:49:14+00:00
-  updatedat: 2026-08-28T09:49:14+00:00
+  createdat: "2026-08-28T09:49:14+00:00"
+  updatedat: "2026-08-28T09:49:14+00:00"
   permalink: /@/comment/hmJoOSpVOBVS6O9i
 - 
   id: UGjJRK6vUXTs4cNc
@@ -1246,14 +1269,15 @@ Kommentsinboxdata:
     https://www.gravatar.com/avatar/ff454bf870a11492b9c8d98d9b554d8d
   authoremail: null
   authorurl: ""
+  verification_status: VERIFIED
   published: false
   verified: false
   spamlevel: 32
   language: en
   upvotes: 0
   downvotes: 0
-  createdat: 2026-08-29T13:42:39+00:00
-  updatedat: 2026-08-29T13:42:39+00:00
+  createdat: "2026-08-29T13:42:39+00:00"
+  updatedat: "2026-08-29T13:42:39+00:00"
   permalink: /@/comment/UGjJRK6vUXTs4cNc
 - 
   id: JueyMOT5TJ0wRO5o
@@ -1306,14 +1330,15 @@ Kommentsinboxdata:
     https://www.gravatar.com/avatar/ff454bf870a11492b9c8d98d9b554d8d
   authoremail: null
   authorurl: ""
+  verification_status: VERIFIED
   published: false
   verified: false
   spamlevel: 32
   language: en
   upvotes: 0
   downvotes: 0
-  createdat: 2026-09-01T14:27:16+00:00
-  updatedat: 2026-09-01T14:27:16+00:00
+  createdat: "2026-09-01T14:27:16+00:00"
+  updatedat: "2026-09-01T14:27:16+00:00"
   permalink: /@/comment/JueyMOT5TJ0wRO5o
 - 
   id: Ov2COo2eTFYgNTsW
@@ -1361,14 +1386,15 @@ Kommentsinboxdata:
     https://www.gravatar.com/avatar/ff454bf870a11492b9c8d98d9b554d8d
   authoremail: null
   authorurl: ""
+  verification_status: VERIFIED
   published: false
   verified: false
   spamlevel: 32
   language: en
   upvotes: 0
   downvotes: 0
-  createdat: 2026-09-01T14:48:42+00:00
-  updatedat: 2026-09-01T14:48:42+00:00
+  createdat: "2026-09-01T14:48:42+00:00"
+  updatedat: "2026-09-01T14:48:42+00:00"
   permalink: /@/comment/Ov2COo2eTFYgNTsW
 - 
   id: stHP9TCcj8RTU10S
@@ -1416,14 +1442,15 @@ Kommentsinboxdata:
     https://www.gravatar.com/avatar/ff454bf870a11492b9c8d98d9b554d8d
   authoremail: null
   authorurl: ""
+  verification_status: VERIFIED
   published: false
   verified: false
   spamlevel: 32
   language: en
   upvotes: 0
   downvotes: 0
-  createdat: 2026-09-06T17:51:43+00:00
-  updatedat: 2026-09-06T17:51:43+00:00
+  createdat: "2026-09-06T17:51:43+00:00"
+  updatedat: "2026-09-06T17:51:43+00:00"
   permalink: /@/comment/stHP9TCcj8RTU10S
 - 
   id: wbw8MruAE2AH5D6A
@@ -1436,14 +1463,15 @@ Kommentsinboxdata:
     https://www.gravatar.com/avatar/604a31d8c52944ac533915946ac56e06
   authoremail: null
   authorurl: https://www.melottogroup.com/
+  verification_status: VERIFIED
   published: false
   verified: false
   spamlevel: 32
   language: en
   upvotes: 0
   downvotes: 0
-  createdat: 2026-10-25T01:43:49+00:00
-  updatedat: 2026-10-25T01:43:49+00:00
+  createdat: "2026-10-25T01:43:49+00:00"
+  updatedat: "2026-10-25T01:43:49+00:00"
   permalink: /@/comment/wbw8MruAE2AH5D6A
 - 
   id: 38ibplaXyPT7GQbN
@@ -1456,14 +1484,15 @@ Kommentsinboxdata:
     https://www.gravatar.com/avatar/604a31d8c52944ac533915946ac56e06
   authoremail: null
   authorurl: ""
+  verification_status: VERIFIED
   published: false
   verified: false
   spamlevel: 32
   language: en
   upvotes: 0
   downvotes: 0
-  createdat: 2026-10-25T01:44:23+00:00
-  updatedat: 2026-10-25T01:44:23+00:00
+  createdat: "2026-10-25T01:44:23+00:00"
+  updatedat: "2026-10-25T01:44:23+00:00"
   permalink: /@/comment/38ibplaXyPT7GQbN
 - 
   id: jd1Rqzr3KlnklMn1
@@ -1476,14 +1505,15 @@ Kommentsinboxdata:
     https://www.gravatar.com/avatar/604a31d8c52944ac533915946ac56e06
   authoremail: null
   authorurl: https://www.melottogroup.com/
+  verification_status: VERIFIED
   published: false
   verified: false
   spamlevel: 32
   language: en
   upvotes: 0
   downvotes: 0
-  createdat: 2026-11-20T10:27:26+00:00
-  updatedat: 2026-11-20T10:27:26+00:00
+  createdat: "2026-11-20T10:27:26+00:00"
+  updatedat: "2026-11-20T10:27:26+00:00"
   permalink: /@/comment/jd1Rqzr3KlnklMn1
 - 
   id: m4ohHa3Y6A4EfTro
@@ -1496,14 +1526,15 @@ Kommentsinboxdata:
     https://www.gravatar.com/avatar/604a31d8c52944ac533915946ac56e06
   authoremail: null
   authorurl: ""
+  verification_status: VERIFIED
   published: false
   verified: false
   spamlevel: 32
   language: en
   upvotes: 0
   downvotes: 0
-  createdat: 2026-11-20T10:27:58+00:00
-  updatedat: 2026-11-20T10:27:58+00:00
+  createdat: "2026-11-20T10:27:58+00:00"
+  updatedat: "2026-11-20T10:27:58+00:00"
   permalink: /@/comment/m4ohHa3Y6A4EfTro
 - 
   id: 0LD8sYh4TroV51qI
@@ -1516,14 +1547,15 @@ Kommentsinboxdata:
     https://www.gravatar.com/avatar/32113f5c50532548cd630fd811133326
   authoremail: null
   authorurl: ""
+  verification_status: VERIFIED
   published: false
   verified: false
   spamlevel: 12
   language: en
   upvotes: 0
   downvotes: 0
-  createdat: 2026-11-28T07:47:42+00:00
-  updatedat: 2026-11-28T07:47:42+00:00
+  createdat: "2026-11-28T07:47:42+00:00"
+  updatedat: "2026-11-28T07:47:42+00:00"
   permalink: /@/comment/0LD8sYh4TroV51qI
 - 
   id: 00aQNqijlzV5qaPb
@@ -1536,12 +1568,13 @@ Kommentsinboxdata:
     https://www.gravatar.com/avatar/32113f5c50532548cd630fd811133326
   authoremail: null
   authorurl: ""
+  verification_status: VERIFIED
   published: false
   verified: false
   spamlevel: 32
   language: en
   upvotes: 0
   downvotes: 0
-  createdat: 2026-12-04T20:58:40+00:00
-  updatedat: 2026-12-04T20:58:40+00:00
+  createdat: "2026-12-04T20:58:40+00:00"
+  updatedat: "2026-12-04T20:58:40+00:00"
   permalink: /@/comment/00aQNqijlzV5qaPb
