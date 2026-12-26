@@ -31,5 +31,6 @@ jobs:
             --exclude='/site/accounts/' \
             --exclude='/site/sessions/' \
             --exclude='/site/config/.license' \
+            --exclude='/site/config/env.php' \
             --exclude='/content/4_guestbook/guestbook.txt' \
             ./ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:/home/u667712297/domains/marchawkins.com/public_html/

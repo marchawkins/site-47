@@ -58,6 +58,12 @@ Icon
 # ---------------
 
 /site/config/.license
+
+# Private config (salts and keys)
+# ---------------
+
+/site/config/env.php
+
 /site/logs/simplestats.sqlite
 /site/logs
 .htaccess
